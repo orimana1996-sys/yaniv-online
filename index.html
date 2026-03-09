@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Yaniv Online</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+input{
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.card{
+display:inline-block;
+background:white;
+color:black;
+padding:15px;
+margin:5px;
+border-radius:8px;
+font-size:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🃏 Yaniv Online</h1>
+
+<input id="name" placeholder="השם שלך">
+<input id="room" placeholder="קוד חדר">
+
+<br><br>
+
+<button onclick="join()">הצטרף למשחק</button>
+
+<div id="game"></div>
+
+<script>
+
+let hand=[]
+let player=""
+let room=""
+
+function randomCard(){
+return Math.floor(Math.random()*10)+1
+}
+
+function join(){
+
+player=document.getElementById("name").value
+room=document.getElementById("room").value
+
+for(let i=0;i<5;i++){
+hand.push(randomCard())
+}
+
+render()
+
+}
+
+function render(){
+
+let html="<h2>"+player+"</h2>"
+
+hand.forEach(c=>{
+html+=`<div class="card">${c}</div>`
+})
+
+html+="<br><br><button onclick='yaniv()'>יניב</button>"
+
+document.getElementById("game").innerHTML=html
+
+}
+
+function yaniv(){
+alert("יניב!")
+}
+
+</script>
+
+</body>
+</html>
